@@ -1,0 +1,1 @@
+{ "name": "sorting-visualizer", "version": "1.0.0", "private": true, "description": "Step-by-step sorting algorithm visualizer with operation counts", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

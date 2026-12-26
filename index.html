@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting Visualizer — see how sorting algorithms work</title>
+<meta name="description" content="Watch bubble, selection, insertion, merge, quick and heap sort work step by step. Change the speed, size and starting order, and compare how many comparisons and swaps each needs.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Sorting Visualizer</h1><p>Six classic algorithms, step by step</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Algorithm<select id="algo"></select></label>
+    <label class="field">Start with<select id="kind"><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="reversed">Reversed</option><option value="few">Few unique values</option></select></label>
+    <label class="field">Bars <output id="nOut">40</output><input id="n" type="range" min="8" max="150" value="40"></label>
+    <label class="field">Speed<input id="speed" type="range" min="1" max="100" value="60"></label>
+    <label class="field"><span><input id="sound" type="checkbox"> Sound</span></label>
+  </div>
+  <div class="row"><button class="primary" id="play" type="button">Play</button><button id="step" type="button">Step</button><button id="shuffle" type="button">New data</button><button id="race" type="button">Compare all</button></div>
+  <div id="bars" aria-hidden="true"></div>
+  <p class="legend note"><span style="background:#f1c40f"></span>comparing<span style="background:#e74c3c"></span>moving<span style="background:#27ae60"></span>in place</p>
+  <div class="stats" id="stats"></div>
+  <p id="about"></p>
+</section>
+<section class="card" id="raceBox" hidden><h2>Same data, every algorithm</h2><table><thead><tr><th>Algorithm</th><th>Comparisons</th><th>Swaps / writes</th><th>Steps</th></tr></thead><tbody id="raceBody"></tbody></table></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/sorting-visualizer">Source on GitHub</a> · MIT</footer>
+<script src="sorts.js"></script><script src="app.js"></script>
+</body></html>
