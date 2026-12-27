@@ -22,13 +22,19 @@
     <label class="field">Bars <output id="nOut">40</output><input id="n" type="range" min="8" max="150" value="40"></label>
     <label class="field">Speed<input id="speed" type="range" min="1" max="100" value="60"></label>
     <label class="field"><span><input id="sound" type="checkbox"> Sound</span></label>
+    <label class="field"><span><input id="vals" type="checkbox"> Show values</span></label>
   </div>
+  <div class="row"><label class="field">Or sort your own numbers<input id="own" placeholder="e.g. 42, 7, 19, 3, 88"></label><button id="useOwn" type="button">Use these</button><label class="field">Race against<select id="algo2"><option value="">Nobody</option></select></label><span class="note" id="ownMsg"></span></div>
   <div class="row"><button class="primary" id="play" type="button">Play</button><button id="step" type="button">Step</button><button id="shuffle" type="button">New data</button><button id="race" type="button">Compare all</button></div>
-  <div id="bars" aria-hidden="true"></div>
-  <p class="legend note"><span style="background:#f1c40f"></span>comparing<span style="background:#e74c3c"></span>moving<span style="background:#27ae60"></span>in place</p>
+  <label class="field timeline">Timeline <output id="posOut">0 / 0</output><input id="pos" type="range" min="0" max="0" value="0"></label>
+  <div class="panes"><div class="pane"><h3 id="name1"></h3><div id="bars" aria-hidden="true"></div><p class="note" id="c1"></p></div><div class="pane" id="pane2" hidden><h3 id="name2"></h3><div id="bars2" class="bars2" aria-hidden="true"></div><p class="note" id="c2"></p></div></div>
+  <p class="legend note"><span style="background:#f1c40f"></span>comparing<span style="background:#e74c3c"></span>moving<span style="background:#27ae60"></span>in place<span style="background:#9b59b6"></span>reading (no comparing)</p>
+  <p class="note">Keys: Space play or pause, → one step, ← one step back.</p>
   <div class="stats" id="stats"></div>
   <p id="about"></p>
+  <details><summary>How it works, step by step</summary><pre id="pseudo" class="pseudo"></pre></details>
 </section>
+<section class="card"><h2>How the work grows</h2><p class="note">Comparisons plus moves for 10 to 150 values of the chosen starting order. Lines that bend upward fast are O(n²).</p><div id="growth"></div><div class="glegend" id="glegend"></div><button id="gDraw" type="button">Draw the chart</button></section>
 <section class="card" id="raceBox" hidden><h2>Same data, every algorithm</h2><table><thead><tr><th>Algorithm</th><th>Comparisons</th><th>Swaps / writes</th><th>Steps</th></tr></thead><tbody id="raceBody"></tbody></table></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/sorting-visualizer">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
